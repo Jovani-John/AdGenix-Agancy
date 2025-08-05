@@ -1,0 +1,219 @@
+/* Google font */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+html {
+  scroll-behavior: smooth;
+}
+@theme {
+  --font-outfit: "Outfit", sans-serif;
+}
+
+@layer {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-[#FDFDFF] text-gray-600 font-outfit;
+  }
+}
+
+@layer utilities {
+  .container {
+    @apply px-4 mx-auto md:px-8 lg:px-14 2xl:max-w-screen-xl;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold leading-[1.2] text-balance text-gray-900;
+  }
+  h2 {
+    @apply text-2xl lg:text-3xl;
+  }
+  h3 {
+    @apply text-lg sm:text-xl text-white;
+  }
+  p {
+    @apply text-sm sm:text-base text-pretty;
+  }
+  .subtitle {
+    @apply text-red-500 font-semibold tracking-wider uppercase text-sm;
+  }
+  .section {
+    @apply pt-20 lg:pt-32 xl:pt-36;
+  }
+}
+
+@layer components {
+  .primary-btn {
+    @apply bg-violet-950 text-white rounded-xl px-5 py-2.5 lg:px-6 lg:py-3 hover:bg-violet-800 transition-colors;
+  }
+}
+
+/* Header */
+.navbar {
+  @apply lg:hidden w-full absolute top-0 left-0 flex flex-col items-center justify-center bg-neutral-50 py-4 -z-30 h-[330px]  -translate-y-full transition-transform duration-300;
+}
+.navbar.active {
+  @apply translate-y-0;
+}
+
+.overlay {
+  @apply lg:hidden fixed top-0 left-0 w-full h-screen bg-gray-800/50 backdrop-blur-2xl opacity-0 pointer-events-none transition-opacity duration-300 -z-40;
+}
+.overlay.active {
+  @apply opacity-100 pointer-events-auto;
+}
+
+/* Services Section */
+.services-card:nth-child(2) {
+  @apply bg-blue-700;
+}
+.services-card:nth-child(3) {
+  @apply bg-red-600;
+}
+
+.card:nth-child(2) .card-icon {
+  @apply bg-[rgba(104,213,133,0.20)];
+}
+.card:nth-child(3) .card-icon {
+  @apply bg-[rgba(246,75,75,0.20)];
+}
+.card:nth-child(4) .card-icon {
+  @apply bg-[rgba(22,28,45,0.20)];
+}
+
+.card:is(:nth-child(1), :nth-child(3)) {
+  @apply ml-auto;
+}
+
+@layer utilities {
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+}
+@layer utilities {
+  @keyframes moveRotate1 {
+    0% {
+      transform: translateX(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateX(15px) rotate(15deg);
+    }
+    100% {
+      transform: translateX(0px) rotate(0deg);
+    }
+  }
+
+  @keyframes moveRotate2 {
+    0% {
+      transform: translateX(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateX(-15px) rotate(-15deg);
+    }
+    100% {
+      transform: translateX(0px) rotate(0deg);
+    }
+  }
+}
+@layer utilities {
+  @keyframes wiggle {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(5px); /* يمين */
+    }
+  }
+
+  .animate-wiggle {
+    animation: wiggle 2s ease-in-out infinite;
+  }
+}
+@layer utilities {
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px); /* يتحرك لفوق */
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+@layer utilities {
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px); /* يتحرك لفوق */
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  @keyframes type {
+    0% {
+      content: "";
+    }
+    14.2% {
+      content: "A";
+    }
+    28.4% {
+      content: "Ad";
+    }
+    42.6% {
+      content: "AdG";
+    }
+    56.8% {
+      content: "AdGe";
+    }
+    71% {
+      content: "AdGen";
+    }
+    85.2% {
+      content: "AdGeni";
+    }
+    100% {
+      content: "AdGenix";
+    }
+  }
+
+  .animate-type-text::before {
+    content: "";
+    display: inline-block;
+    color: #4c1d95; /* violet-950 */
+    font-weight: 600;
+    font-size: 1.5  rem; /* text-xl */
+    animation: type 3s steps(7) infinite;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 2px solid #4c1d95;
+    padding-right: 4px;
+  }
+
+  .animate-type-text {
+    color: transparent;
+  }
+}
